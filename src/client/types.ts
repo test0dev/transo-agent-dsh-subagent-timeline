@@ -35,6 +35,12 @@ export interface SubagentDelegationData {
   readonly promptPreview?: string
 }
 
+export interface SubagentWaitAnchorData {
+  readonly turn: number
+  readonly firstWaitSeq: number
+  readonly latestWaitSeq: number
+}
+
 export interface ToolArgsLike {
   has(key: string): boolean
   textPrefix(key: string, maxChars: number): string | undefined

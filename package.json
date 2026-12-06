@@ -1,6 +1,6 @@
 {
   "name": "@transo/transo-subagent-timeline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "author": "Transo",
   "description": "Inline collapsible subagent tool timeline and read-only child views for Transo / DeepSeek Harness",

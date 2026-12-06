@@ -12,6 +12,11 @@ import {
   type StateDotState,
 } from '@deepseek-ai/dsh-client-ui-primitives'
 import {
+  collectTurnDelegations,
+  locationTurnNumber,
+  turnHasWaitAnchor,
+} from './delegation-definition.ts'
+import {
   buildSubagentTimelineModel,
   formatClock,
   type SubagentToolCallItem,
@@ -22,6 +27,7 @@ import type { SubagentTimelineState } from './timeline-store.ts'
 import { evaluateTurnContinuity } from './turn-continuity.ts'
 import type {
   ChatSnapshotLike,
+  ConversationLocationLike,
   ProjectionMapValues,
   SessionId,
   SessionListStateLike,
@@ -31,6 +37,7 @@ import type {
   SubagentCatalogEntry,
   SubagentChatResourceValue,
   SubagentDelegationData,
+  SubagentWaitAnchorData,
   TranslateFn,
 } from './types.ts'
 
@@ -815,12 +822,33 @@ export function SubagentTimelinePanel({
 }
 
 export function SubagentDelegationNodeView({
-  node, renderFactorySlot,
+  node, useChat, renderFactorySlot,
 }: {
-  readonly node: { readonly data: SubagentDelegationData }
+  readonly node: { readonly data: SubagentDelegationData; readonly location: ConversationLocationLike }
+  readonly useChat: <T>(sel: (c: ChatSnapshotLike) => T) => T
   readonly renderFactorySlot: (name: string, props: Record<string, unknown>) => ReactNode
 }) {
+  const turn = locationTurnNumber(node.location)
+  const delegatedToWaitAnchor = useChat(snapshot => (turn !== undefined ? turnHasWaitAnchor(snapshot, turn) : false))
   const delegations = useMemo(() => [node.data], [node.data])
+  if (delegatedToWaitAnchor) return null
+  return <>{renderFactorySlot('subagent.timeline', { delegations })}</>
+}
+
+export function SubagentWaitAnchorNodeView({
+  node, useChat, renderFactorySlot,
+}: {
+  readonly node: { readonly data: SubagentWaitAnchorData; readonly location: ConversationLocationLike }
+  readonly useChat: <T>(sel: (c: ChatSnapshotLike) => T) => T
+  readonly renderFactorySlot: (name: string, props: Record<string, unknown>) => ReactNode
+}) {
+  const turn = node.data.turn ?? locationTurnNumber(node.location)
+  const parentChat = useChat(snapshot => snapshot)
+  const delegations = useMemo(
+    () => (turn === undefined ? [] : collectTurnDelegations(parentChat, turn)),
+    [parentChat, turn],
+  )
+  if (delegations.length === 0) return null
   return <>{renderFactorySlot('subagent.timeline', { delegations })}</>
 }
 
@@ -852,7 +880,12 @@ function SubagentTurnTailActive({
     return evaluateTurnContinuity(parentChat, turn.turn, catalogChildIds, statuses, parentRunning)
   }, [catalogSnapshot, parentChat, parentRunning, statuses, turn.turn])
 
-  if (delegations.length > 0) {
+  const renderedByWaitAnchor = useMemo(
+    () => turnHasWaitAnchor(parentChat, turn.turn),
+    [parentChat, turn.turn],
+  )
+
+  if (delegations.length > 0 && !renderedByWaitAnchor) {
     return (
       <>
         {renderFactorySlot('subagent.timeline', {

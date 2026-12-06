@@ -453,6 +453,12 @@
   min-height: 0;
 }
 
+/* Collapse empty delegation/wait-anchor wrappers when rendering is delegated or skipped. */
+[data-chat-flow-kind='subagent-delegation']:empty,
+[data-chat-flow-kind='subagent-wait-anchor']:empty {
+  display: none;
+}
+
 /* Hide intermediate turn footer bar (copy/feedback/fork/share/usage/time)
    while any subagent in the current user task is active or once the task
    continues into an automated subagent wake-up turn. */
@@ -479,7 +485,8 @@
 [data-chat-flow-kind='turn-tail']:has([data-subagent-hide-next-process='true']) + [data-chat-flow-kind='turn-trigger'] + [data-chat-flow-kind='turn-process'],
 [data-chat-flow-kind='turn-tail']:has([data-subagent-hide-next-process='true']) + [data-chat-flow-kind='turn-trigger'] + [data-chat-flow-kind='turn-trigger'] + [data-chat-flow-kind='turn-process'],
 [data-chat-flow-kind='turn-tail']:has([data-subagent-hide-next-process='true']) + [data-chat-flow-kind='turn-trigger'] + [data-chat-flow-kind='turn-trigger'] + [data-chat-flow-kind='turn-trigger'] + [data-chat-flow-kind='turn-process'],
-[data-chat-flow-kind='turn-tail']:has([data-subagent-hide-next-process='true']) + [data-chat-flow-kind='turn-trigger'] + [data-chat-flow-kind='context'] + [data-chat-flow-kind='turn-process'] {
+[data-chat-flow-kind='turn-tail']:has([data-subagent-hide-next-process='true']) + [data-chat-flow-kind='turn-trigger'] + [data-chat-flow-kind='context'] + [data-chat-flow-kind='turn-process'],
+[data-chat-flow-kind='turn-tail']:has([data-subagent-hide-next-process='true']) + [data-chat-flow-kind='turn-trigger'] + [data-chat-flow-kind='turn-trigger'] + [data-chat-flow-kind='context'] + [data-chat-flow-kind='turn-process'] {
   display: none;
 }
 

@@ -6,7 +6,10 @@
  */
 
 import type { ComponentType } from 'react'
-import { subagentDelegationDefinition } from './delegation-definition.ts'
+import {
+  subagentDelegationDefinition,
+  subagentWaitAnchorDefinition,
+} from './delegation-definition.ts'
 import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.ts'
 import {
   SubagentReadOnlyBadge,
@@ -18,6 +21,7 @@ import {
   SubagentDelegationNodeView,
   SubagentTimelinePanel,
   SubagentTurnTailView,
+  SubagentWaitAnchorNodeView,
   subagentChatAddress,
 } from './SubagentToolTimeline.tsx'
 import timelineCss from './styles.css?inline'
@@ -134,6 +138,10 @@ export function apply(ctx: ClientContextLike): void {
       'transo-subagent-timeline: delegation conversation definition',
     )
     scope.effect(
+      () => scope.uiConversation.events.register(subagentWaitAnchorDefinition),
+      'transo-subagent-timeline: wait-anchor conversation definition',
+    )
+    scope.effect(
       () => scope.slots.registerFactory({
         name: 'subagent.timeline',
         scope: 'session',
@@ -160,6 +168,13 @@ export function apply(ctx: ClientContextLike): void {
         name: 'conversation.chat.node',
         key: 'subagent-delegation',
       }, SubagentDelegationNodeView as ComponentType<never>),
+    )
+    scope.slots.inject(
+      'conversation.chat.node',
+      () => scope.slots.register({
+        name: 'conversation.chat.node',
+        key: 'subagent-wait-anchor',
+      }, SubagentWaitAnchorNodeView as ComponentType<never>),
     )
     scope.slots.inject(
       'conversation.chat.turnTail',
