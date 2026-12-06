@@ -28,6 +28,8 @@ pnpm dsh plugin --profile web remove @transo/transo-subagent-timeline
 
 ## 本地开发与构建
 
+> `main` 分支直接跟踪预构建产物 `lib/`，以确保用户即使直接粘贴仓库裸链接（`https://github.com/test0dev/transo-agent-dsh-subagent-timeline`）也能直接启用。修改 `src/` 后请务必执行 `pnpm run build` 并将更新后的 `lib/` 一并提交。
+
 ```sh
 pnpm install
 pnpm run typecheck
