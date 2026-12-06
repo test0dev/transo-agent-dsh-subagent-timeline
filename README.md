@@ -7,7 +7,26 @@
 - **持久化工具计数投影（Host）**：通过 `ctx.sessionProjections.register` 注册 `subagentToolCounts`，排除 fork 继承前缀并幂等累计工具调用总数。
 - **全 Web / Desktop 子会话默认只读视图**：全页页头与右侧 Sidebar 显示「只读」徽章、默认折叠底部输入框（审批/提问/CUA 等待确认交互时自动让位），并配合 `ui-conversation` 的 `subagentReadOnly` 策略禁用快捷键停止、划词引用与队列修改。
 
-## 开发与构建
+## 快速安装（Transo Desktop 零环境一键装）
+
+本插件为**预构建、零第三方运行依赖的自包含包**，用户本机**无需安装 Node.js、pnpm 或 Git**：
+
+- **方式一（推荐）**：在 Transo Desktop「插件 → 发现」中搜索 **子智能体工具时间线** 直接点击安装；
+- **方式二**：在 **Transo Desktop → 插件管理** 中粘贴以下链接直接安装最新版本：
+
+```text
+https://github.com/test0dev/transo-agent-dsh-subagent-timeline/releases/latest/download/transo-subagent-timeline.tgz
+```
+
+卸载：在 Transo Desktop 插件管理中直接卸载 `@transo/transo-subagent-timeline`，或在 CLI 环境执行：
+
+```sh
+pnpm dsh plugin --profile web remove @transo/transo-subagent-timeline
+```
+
+---
+
+## 本地开发与构建
 
 ```sh
 pnpm install
@@ -16,8 +35,6 @@ pnpm run test
 pnpm run build
 ```
 
-## 安装到 DSH / Transo Profile
-
 本地开发链接安装：
 
 ```sh
@@ -25,19 +42,5 @@ pnpm run build
 pnpm install && pnpm run build
 
 # 2. 在 transo-agent-dsh 仓库根目录挂载到 web / desktop profile
-pnpm dsh plugin --profile web add /path/to/transo-agent-dsh-subagent-timeline
-```
-
-打包分发安装：
-
-```sh
-pnpm run build
-pnpm pack
-dsh plugin --profile web add ./transo-transo-subagent-timeline-0.1.0.tgz
-```
-
-卸载：
-
-```sh
-pnpm dsh plugin --profile web remove @transo/transo-subagent-timeline
+pnpm dsh plugin --profile web add /path/to/transo-subagent-timeline
 ```

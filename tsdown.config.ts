@@ -58,8 +58,11 @@ const hostConfig: UserConfig = {
   deps: {
     neverBundle: [
       /^@deepseek-ai\/cordis(?:\/|$)/,
+    ],
+    alwaysBundle: [
       /^zod(?:\/|$)/,
     ],
+    onlyBundle: false,
   },
 }
 
