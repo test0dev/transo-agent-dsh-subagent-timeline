@@ -1,8 +1,9 @@
 {
   "name": "@transo/transo-subagent-timeline",
-  "version": "0.1.1",
-  "private": true,
+  "version": "0.1.2",
+  "license": "MIT",
   "author": "Transo",
+  "packageManager": "pnpm@10.33.4",
   "description": "Inline collapsible subagent tool timeline and read-only child views for Transo / DeepSeek Harness",
   "homepage": "https://github.com/test0dev/transo-agent-dsh-subagent-timeline#readme",
   "repository": {
@@ -25,6 +26,7 @@
     "cordis.patch.yml",
     "icon.svg",
     "locale",
+    "LICENSE",
     "README.md"
   ],
   "dsh": {
@@ -49,10 +51,12 @@
     }
   },
   "scripts": {
+    "prepare": "node scripts/setup-hooks.mjs",
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "watch": "tsdown --watch",
-    "test": "node --import tsx --test tests/*.test.ts"
+    "test": "node --import tsx --test tests/*.test.ts",
+    "verify": "node scripts/verify-plugin.mjs"
   },
   "engines": {
     "node": ">=22"
